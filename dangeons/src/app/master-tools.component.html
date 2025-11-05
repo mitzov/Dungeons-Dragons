@@ -1,0 +1,20 @@
+<section class="tools-root">
+  <h2>Strumenti del Master</h2>
+
+  <div class="tool">
+    <h3>Generatore nomi</h3>
+    <button (click)="genName()">Genera nome</button>
+    <div class="result">{{ generated }}</div>
+  </div>
+
+  <div class="tool">
+    <h3>Rotola dadi</h3>
+    <div class="dice">
+      <button (click)="roll(4)">d4</button>
+      <button (click)="roll(6)">d6</button>
+      <button (click)="roll(8)">d8</button>
+      <button (click)="roll(20)">d20</button>
+    </div>
+    <div class="result">{{ lastRoll }}</div>
+  </div>
+</section>

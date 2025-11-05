@@ -1,0 +1,64 @@
+<div class="suggestions-root">
+  <h2>Invia un suggerimento o condividi una build</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Nome (richiesto)
+      <input type="text" formControlName="nome" placeholder="Il tuo nome" />
+    </label>
+    <div class="error" *ngIf="form.controls['nome'].touched && form.controls['nome'].invalid">Il nome è richiesto.</div>
+
+    <label>
+      Email (opzionale)
+      <input type="email" formControlName="email" placeholder="email@esempio.com" />
+    </label>
+    <div class="error" *ngIf="form.controls['email'].touched && form.controls['email'].invalid">Email non valida.</div>
+
+    <label>
+      Titolo (richiesto)
+      <input type="text" formControlName="titolo" placeholder="Titolo del suggerimento" />
+    </label>
+    <div class="error" *ngIf="form.controls['titolo'].touched && form.controls['titolo'].invalid">Il titolo è richiesto.</div>
+
+    <label>
+      Categoria
+      <select formControlName="categoria">
+        <option value="suggerimento">Suggerimento</option>
+        <option value="bug">Bug</option>
+        <option value="build">Condivisione build</option>
+        <option value="altro">Altro</option>
+      </select>
+    </label>
+
+    <label>
+      Dettagli (minimo 10 caratteri)
+      <textarea formControlName="dettagli" rows="6" placeholder="Scrivi qui i dettagli..."></textarea>
+    </label>
+    <div class="error" *ngIf="form.controls['dettagli'].touched && form.controls['dettagli'].invalid">Inserisci almeno 10 caratteri.</div>
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="condividiBuild" /> Condividi la build pubblicamente
+    </label>
+
+    <label *ngIf="form.controls['condividiBuild'].value">
+      Build (opzionale)
+      <textarea formControlName="build" rows="6" placeholder="Dettagli build, statistiche, equipaggiamento..."></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="fillSampleBuild()">Riempi esempio build</button>
+      <button type="submit" class="primary">Invia</button>
+    </div>
+  </form>
+
+  <div class="saved" *ngIf="saved">
+    Suggerimento salvato localmente (ID: {{ savedId }}). Puoi vedere le submission in localStorage sotto `tomo_suggestions`.
+  </div>
+
+  <section class="notes">
+    <h3>Come funziona</h3>
+    <p>
+      Questa pagina salva i suggerimenti e le build sul tuo browser (LocalStorage). In un'implementazione server si invierebbe il payload a un'API.
+    </p>
+  </section>
+</div>

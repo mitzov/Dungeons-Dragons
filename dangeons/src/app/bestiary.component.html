@@ -1,0 +1,22 @@
+<section class="bestiary-root">
+  <h2>Bestiario</h2>
+  <p>Usa il filtro per cercare per nome, tipo o livello.</p>
+  <input placeholder="Cerca mostro / tipo / livello" [(ngModel)]="filter" />
+
+  <div class="list">
+    <article *ngFor="let m of filtered" class="card">
+      <div class="row">
+        <div>
+          <strong>{{ m.name }}</strong>
+          <div class="meta">Tipo: {{ m.type }} — Livello: {{ m.level }}</div>
+        </div>
+        <div>
+          <button (click)="toggle(m.id)">{{ expanded.has(m.id) ? 'Riduci' : 'Dettagli' }}</button>
+        </div>
+      </div>
+      <div class="details" *ngIf="expanded.has(m.id)">
+        <p>{{ m.description }}</p>
+      </div>
+    </article>
+  </div>
+</section>

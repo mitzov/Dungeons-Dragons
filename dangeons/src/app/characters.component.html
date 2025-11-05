@@ -1,0 +1,26 @@
+<section class="chars-root">
+  <h2>Schede Personaggi</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <label>Nome
+      <input formControlName="name" />
+    </label>
+    <label>Classe
+      <input formControlName="classe" />
+    </label>
+    <label>Razza
+      <input formControlName="razza" />
+    </label>
+    <label>Livello
+      <input type="number" formControlName="level" />
+    </label>
+    <div class="actions">
+      <button type="submit">Salva</button>
+    </div>
+  </form>
+
+  <h3>Personaggi salvati</h3>
+  <ul>
+    <li *ngFor="let c of list">{{ c.name }} — {{ c.classe }} (Lvl {{ c.level }})</li>
+  </ul>
+</section>

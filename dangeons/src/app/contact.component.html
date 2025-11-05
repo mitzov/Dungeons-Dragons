@@ -1,0 +1,17 @@
+<section class="contact-root">
+  <h2>Contatti / Community</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nome
+      <input formControlName="name" />
+    </label>
+    <label>Email
+      <input formControlName="email" />
+    </label>
+    <label>Messaggio
+      <textarea formControlName="message"></textarea>
+    </label>
+    <button type="submit">Invia</button>
+  </form>
+
+  <div *ngIf="saved" class="saved">Messaggio inviato (salvato localmente).</div>
+</section>

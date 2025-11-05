@@ -1,0 +1,4 @@
+.chars-root { max-width: 760px; margin: 1.5rem auto; color: #efecea; }
+label { display:block; margin:0.5rem 0; }
+input { width:100%; padding:0.5rem; border-radius:6px; }
+.actions { margin-top:0.75rem; }

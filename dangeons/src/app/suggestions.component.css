@@ -1,0 +1,81 @@
+.suggestions-root {
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+  color: #f5f5f7;
+}
+
+.suggestions-root h2 {
+  margin-top: 0;
+  color: #ffd9b3;
+}
+
+label {
+  display: block;
+  margin: 0.6rem 0;
+}
+
+input[type="text"],
+input[type="email"],
+select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.24);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.error {
+  color: #ffb4b4;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.primary {
+  background: linear-gradient(90deg,#ff8a00,#ff3ca6);
+  border: none;
+  padding: 0.6rem 1rem;
+  color: #081017;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.saved {
+  margin-top: 1rem;
+  padding: 0.6rem;
+  background: rgba(0,128,0,0.12);
+  color: #eaffea;
+  border-radius: 6px;
+}
+
+.notes {
+  margin-top: 1.25rem;
+  color: #cfcfcf;
+}
